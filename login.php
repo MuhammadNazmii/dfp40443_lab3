@@ -1,63 +1,37 @@
 <?php
-
 use function Dfp40443\alert;
 
-// Memuatkan fail fungsi bantuan
 require_once __DIR__ . '/helpers.php';
 
-// Senarai mesej ralat untuk pengguna
 $messages = [
-    'invalid' => 'Email or password is incorrect.',
-    'login' => 'Please login first.',
-    'timeout' => 'Session expired. Please login again.',
-    'system' => 'System error. Please try again.',
+    'invalid' => 'E-mel atau kata laluan salah.',
+    'login' => 'Sila log masuk dahulu.',
+    'timeout' => 'Sesi telah tamat. Sila log masuk semula.',
+    'system' => 'Ralat sistem. Sila cuba sebentar lagi.',
 ];
 
-// Mendapatkan kod ralat daripada URL
 $error = (string) filter_input(INPUT_GET, 'error');
+$title = 'Log Masuk';
 
-// Menetapkan tajuk halaman
-$title = 'Login';
-
-// Memuatkan bahagian header
 require __DIR__ . '/header.php';
 ?>
 
-<h1 class="h3 mb-3">Login</h1>
+<h1 class="h3 mb-3">Log Masuk</h1>
 
-<!-- Memaparkan mesej ralat jika ada -->
 <?= isset($messages[$error]) ? alert($messages[$error]) : '' ?>
 
-<!-- Borang log masuk pengguna -->
 <form method="post" action="login_action.php">
+    <label for="email" class="form-label">E-mel</label>
+    <input type="email" id="email" name="email"
+    class="form-control mb-3" required>
 
-    <label for="email" class="form-label">Email</label>
-
-    <input
-        type="email"
-        id="email"
-        name="email"
-        class="form-control mb-3"
-        required
-    >
-
-    <label for="password" class="form-label">Password</label>
-
-    <input
-        type="password"
-        id="password"
-        name="password"
-        class="form-control mb-3"
-        required
-    >
+    <label for="password" class="form-label">Kata laluan</label>
+    <input type="password" id="password" name="password"
+    class="form-control mb-3" required>
 
     <button type="submit" class="btn btn-primary w-100">
-        Login
+        Log Masuk
     </button>
-
 </form>
 
-<?php
-// Memuatkan bahagian footer
-require __DIR__ . '/footer.php';
-?>
+<?php require __DIR__ . '/footer.php'; ?>
