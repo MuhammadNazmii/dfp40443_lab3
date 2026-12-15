@@ -1,7 +1,5 @@
 <?php
 
-// Maklumat pengguna sementara sebelum menggunakan pangkalan data MySQL
-// Kata laluan disimpan dalam bentuk hash
 return [
     'ali@example.com' => [
         'name' => 'Ali bin Abu',
